@@ -1,0 +1,82 @@
+/* Charte Revizo : docs/05-charte.md. Polices hébergées ici : aucune requête vers un service tiers. */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; font-display: swap; src: url('fonts/BarlowCondensed_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url('fonts/BarlowCondensed_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'B612'; font-weight: 400; font-display: swap; src: url('fonts/B612_400Regular.ttf') format('truetype'); }
+@font-face { font-family: 'B612'; font-weight: 700; font-display: swap; src: url('fonts/B612_700Bold.ttf') format('truetype'); }
+
+:root {
+  --encre: #15201F; --jaune: #FFC72C; --rouge: #C8281E; --bleu: #1C4F9C; --carbone: #F6CBD2;
+  --fond: #E7ECEA; --email: #FFFFFF; --bitume: #4E5B59; --trait: #C3CCC9;
+  --titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --corps: 'B612', system-ui, sans-serif;
+  --largeur: 760px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 400 16px/1.55 var(--corps); }
+a { color: var(--bleu); font-weight: 700; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.05; margin: 0 0 .5em; }
+h1 { font-size: clamp(44px, 9vw, 72px); }
+h2 { font-size: clamp(30px, 5vw, 40px); margin-top: 1.2em; }
+h3 { font-size: 26px; margin-top: 1em; }
+p, ul, ol { margin: 0 0 1em; }
+li { margin-bottom: .35em; }
+.bitume { color: var(--bitume); }
+.petit { font-size: 14px; }
+
+/* Bandes d'un bord à l'autre, pas de cartes flottantes, ni ombre ni dégradé. */
+.bande { padding: 40px 20px; }
+.bande > * { max-width: var(--largeur); margin-left: auto; margin-right: auto; }
+.jaune { background: var(--jaune); }
+.email { background: var(--email); }
+.encre { background: var(--encre); color: var(--email); }
+.encre h2, .encre h3 { color: var(--jaune); }
+.encre a { color: var(--email); }
+
+/* Logo : le i est une borne kilométrique. */
+.logo { font: 600 34px/1 var(--titre); color: var(--encre); text-decoration: none; display: inline-flex; align-items: flex-start; }
+.logo .borne { display: inline-block; width: .175em; height: .703em; margin: .19em .035em 0 .02em;
+  background: linear-gradient(var(--jaune) 0 26%, var(--encre) 26% 100%); border-radius: .07em .07em 0 0; }
+.jaune .logo .borne { background: linear-gradient(var(--email) 0 26%, var(--encre) 26% 100%); }
+header.bande { padding-top: 24px; padding-bottom: 24px; }
+
+.accroche { font: 600 clamp(26px, 4.5vw, 34px)/1.15 var(--titre); }
+.dispo { display: inline-block; margin-top: 8px; padding: 10px 16px; border: 2px solid var(--encre); border-radius: 4px; font-weight: 700; }
+
+.trois { display: grid; gap: 2px; background: var(--fond); padding: 0; }
+.trois > div { background: var(--email); padding: 28px 20px; }
+.trois > div > * { max-width: var(--largeur); margin-left: auto; margin-right: auto; }
+.trois h3 { margin-top: 0; }
+
+.vehicules { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; margin: 8px 0 20px; }
+.vehicules img { height: 46px; width: auto; }
+
+.preuve { display: inline-block; padding: 2px 10px; font-size: 13px; margin-right: 6px; }
+.preuve.facture { background: var(--carbone); }
+.preuve.declare { border: 1px dashed var(--bitume); color: var(--bitume); }
+
+/* Pages de texte : confidentialité, conditions, mentions. */
+.texte h2 { font-size: 30px; }
+.texte h3 { font-size: 22px; }
+.mise-a-jour { color: var(--bitume); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 1.2em; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--trait); }
+th { font-weight: 700; }
+
+/* Repère des informations à fournir avant la mise en ligne. */
+.a-completer { background: var(--jaune); color: var(--encre); padding: 0 4px; font-weight: 700; }
+
+footer.bande { padding-top: 28px; padding-bottom: 36px; font-size: 14px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 14px; }
+footer nav a { display: inline-block; padding: 6px 0; }
+
+@media (min-width: 720px) {
+  .trois { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Choix de la langue, dans le pied de page */
+footer nav.langues { gap: 6px 16px; font-size: 13px; }
+footer nav.langues a { font-weight: 400; }
+footer nav.langues a[aria-current="page"] { font-weight: 700; text-decoration: none; }
